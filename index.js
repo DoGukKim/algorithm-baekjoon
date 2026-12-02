@@ -1,7 +1,5 @@
-// TimeComplexity: O(N^2)
+// TimeComplexity: O(N)
 // SpaceComplexity: O(N)
-const input = require("fs")
-  .readFileSync("input.txt")
-  .toString()
-  .trim()
-  .split("\n");
+const fs = require("fs");
+const path = fs.existsSync("input.txt") ? "input.txt" : "/dev/stdin";
+const input = fs.readFileSync(path, "utf8").trim().split("\n");
