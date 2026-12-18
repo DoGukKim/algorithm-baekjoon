@@ -1,4 +1,4 @@
-# TimeComplexity: O(N * log N)
+# TimeComplexity: O(N log N)
 # SpaceComplexity: O(N)
 import heapq
 import sys
