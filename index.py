@@ -1,8 +1,7 @@
-# TimeComplexity: O(P + N)
+# TimeComplexity: O(N)
 # SpaceComplexity: O(N)
 import sys
 
-read = sys.stdin if sys.platform == "linux" else open("input.txt")
-input = list(map(int, read.read().strip().split()))
-
-print(input)
+if sys.platform != "linux":
+    sys.stdin = open("input.txt")
+input = sys.stdin.readline
