@@ -1,4 +1,4 @@
-# TimeComplexity: O(N)
+# TimeComplexity: O(N log N)
 # SpaceComplexity: O(N)
 import sys
 
