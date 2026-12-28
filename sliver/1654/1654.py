@@ -1,23 +1,25 @@
-# TimeComplexity: O(K log H)
-# SpaceComplexity: O(1)
+# TimeComplexity: O(K log L)  (L = 가장 긴 랜선)
+# SpaceComplexity: O(K)
 import sys
 
-read = sys.stdin if sys.platform == "linux" else open("input.txt")
-input = read.read().strip().split("\n")
-K, N = map(int, input[0].split())
-cables = list(map(int, input[1:]))
+if sys.platform != "linux":
+    sys.stdin = open("input.txt")
+input = sys.stdin.readline
 
-left = 1
-right = max(cables)
-result = 0
-while left <= right:
-    pivot = (left + right) // 2
-    count = 0
-    for cable in cables:
-        count += cable // pivot
-    if count >= N:
-        result = pivot
-        left = pivot + 1
+k, n = map(int, input().split())
+cables = [int(input()) for _ in range(k)]
+
+lp, rp = 1, max(cables)
+answer = 0
+
+while lp <= rp:
+    pivot = (lp + rp) // 2
+    count = sum(cable // pivot for cable in cables)
+
+    if count >= n:
+        answer = pivot
+        lp = pivot + 1
     else:
-        right = pivot - 1
-print(result)
+        rp = pivot - 1
+
+print(answer)
