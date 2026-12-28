@@ -1,34 +1,42 @@
-# TimeComplexity: O(N log N + M log N)
-# SpaceComplexity: O(M)
+# TimeComplexity: O(N + M)
+# SpaceComplexity: O(N + M)
 import sys
 
-read = sys.stdin if sys.platform == "linux" else open("input.txt")
-input = read.read().strip().split("\n")
-N = int(input[0])
-A = list(map(int, input[1].split()))
-M = int(input[2])
-B = list(map(int, input[3].split()))
+if sys.platform != "linux":
+    sys.stdin = open("input.txt")
+input = sys.stdin.readline
+n = int(input())
+nums = set(map(int, input().split()))
+m = int(input())
+targets = list(map(int, input().split()))
 
-A.sort()
+print("\n".join("1" if t in nums else "0" for t in targets))
+
+# 풀이 2
+# TimeComplexity: O(N log N + M)
+# SpaceComplexity: O(N + M)
+import sys
+
+if sys.platform != "linux":
+    sys.stdin = open("input.txt")
+input = sys.stdin.readline
+n = int(input())
+nums = sorted(map(int, input().split()))
+m = int(input())
+targets = list(map(int, input().split()))
 
 
-def binary_search(arr, target):
-    left, right = 0, len(arr) - 1
-    pivot = len(arr) // 2
-    while left <= right:
-        if arr[pivot] == target:
+def binary_search(target):
+    lp, rp = 0, n - 1
+    while lp <= rp:
+        pivot = (lp + rp) // 2
+        if nums[pivot] == target:
             return 1
-        elif arr[pivot] < target:
-            left = pivot + 1
+        if target < nums[pivot]:
+            rp = pivot - 1
         else:
-            right = pivot - 1
-        pivot = (left + right) // 2
-
+            lp = pivot + 1
     return 0
 
 
-result = []
-for b in B:
-    result.append(binary_search(A, b))
-
-print("\n".join(map(str, result)))
+print("\n".join(str(binary_search(t)) for t in targets))
